@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Creativo | Tienda & Portfolio Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070f;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Degradados Premium */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+        }
+
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Cristal esmerilado (Glassmorphism) */
+        .glass-nav {
+            background: rgba(5, 7, 15, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(45, 212, 191, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Barra de desplazamiento */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Efectos del Widget de WhatsApp */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .whatsapp-button {
+            background-color: #25d366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4444;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #25d366;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-popup {
+            background: #121824;
+            border-radius: 16px;
+            width: 320px;
+            margin-bottom: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .whatsapp-widget.open .chat-popup {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-body {
+            background: #0b0f19;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 16px 16px;
+            padding: 20px;
+        }
+
+        .chat-bubble {
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 10px 14px;
+            border-radius: 0 16px 16px 16px;
+            font-size: 14px;
+            max-width: 85%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Notificación Toast */
+        #toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            z-index: 10000;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Carrito lateral (Sidebar) */
+        #cart-sidebar {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="glass-card px-6 py-3 rounded-full flex items-center space-x-3 text-sm font-semibold border-l-4 border-l-teal-400">
+        <i class="fas fa-shopping-bag text-teal-400"></i>
+        <span id="toast-message" class="text-gray-100">¡Producto añadido al carrito!</span>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-40 glass-nav py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+            <span class="w-8 h-8 rounded bg-gradient-to-tr from-blue-500 to-teal-400 flex items-center justify-center text-black text-sm">EC</span>
+            <span>Estilo <span class="gradient-text">Creativo</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+            <a href="#inicio" class="hover:text-teal-400 transition">Inicio</a>
+            <a href="#tienda" class="hover:text-teal-400 transition">Tienda</a>
+            <a href="#experiencia" class="hover:text-teal-400 transition">Trayectoria</a>
+            <a href="#contacto" class="hover:text-teal-400 transition">Contacto</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <!-- Botón Carrito en Nav -->
+            <button onclick="toggleCart()" class="relative p-2 text-gray-300 hover:text-white focus:outline-none transition">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-blue-500 text-white text-[10px] font-black rounded-full h-5 w-5 flex items-center justify-center scale-90">0</span>
+            </button>
+            <a href="#contacto" class="hidden sm:inline-block gradient-bg text-slate-950 font-bold px-5 py-2 rounded text-xs uppercase tracking-wider hover:opacity-90 transition">
+                Cotizar Proyecto
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 md:px-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)" /></svg>
+        </div>
+        <!-- Círculos de luz difusos -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600 rounded-full filter blur-[150px] opacity-20"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-teal-500 rounded-full filter blur-[150px] opacity-20"></div>
+        
+        <div class="max-w-6xl w-full grid md:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Texto Principal -->
+            <div class="md:col-span-7 order-2 md:order-1 text-center md:text-left">
+                <h2 class="text-teal-400 font-bold tracking-widest uppercase text-xs mb-3">Estudio Creativo & Publicidad Exterior</h2>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                    Llevamos tus ideas al <br class="hidden md:block"><span class="gradient-text">Gran Formato</span>
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                    Diseños publicitarios memorables y servicios de gigantografía de alta fidelidad. Dirigido por <strong class="text-white">Jhon Jairo Montero Duran</strong>, uniendo diseño de vanguardia con precisión industrial en Santa Cruz.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#tienda" class="gradient-bg text-slate-950 font-extrabold py-4 px-8 rounded flex items-center justify-center transition hover:scale-[1.02]">
+                        <i class="fas fa-store mr-2 text-sm"></i> VER TIENDA & SERVICIOS
+                    </a>
+                    <a href="#contacto" class="border border-neutral-800 hover:border-teal-400/50 bg-neutral-900/40 text-white font-semibold py-4 px-8 rounded transition flex items-center justify-center">
+                        SOLICITAR INSTALACIÓN
+                    </a>
+                </div>
+            </div>
+
+            <!-- Presentación de la Imagen del Diseñador -->
+            <div class="md:col-span-5 order-1 md:order-2 flex justify-center">
+                <div class="profile-image-container">
+                    <div class="w-60 h-72 md:w-72 md:h-96 overflow-hidden bg-neutral-900 border border-white/10 shadow-2xl rounded-2xl relative">
+                        <!-- Foto del Diseñador de Google Drive -->
+                        <img src="https://lh3.googleusercontent.com/d/1VnRiml3P8CSs-KRl9-q-BQJoUDrg1wbt" 
+                             alt="Jhon Jairo Montero Duran" 
+                             class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/0f0f0f/3b82f6?text=Estilo+Creativo';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <p class="text-xs text-teal-400 uppercase font-black tracking-widest">Diseñador Lead</p>
+                            <h3 class="text-md font-bold text-white">Jhon Jairo Montero</h3>
+                        </div>
+                    </div>
+                    <!-- Insignia flotante -->
+                    <div class="absolute -bottom-3 -right-3 gradient-bg text-slate-950 px-3 py-1 font-black italic text-xs rounded shadow-lg shadow-teal-400/20">
+                        EST. 1999
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Catálogo / Tienda (#tienda) -->
+    <section id="tienda" class="py-24 px-6 md:px-12 bg-neutral-950/60 relative border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <h2 class="text-teal-400 font-bold uppercase tracking-widest text-xs mb-3">Catálogo Interactivo</h2>
+                    <h3 class="text-3xl md:text-5xl font-extrabold tracking-tight">Servicios & <span class="gradient-text">Productos</span></h3>
+                    <p class="text-gray-400 mt-2 max-w-md">Selecciona la cantidad de productos o servicios gráficos que requieras y añádelos al carrito para cotizar directamente.</p>
+                </div>
+                <!-- Filtros del catálogo -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterCatalog('todos')" id="filter-btn-todos" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded gradient-bg text-slate-950 transition">Todos</button>
+                    <button onclick="filterCatalog('diseño')" id="filter-btn-diseño" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded bg-neutral-900 text-gray-400 hover:text-white transition">Diseño Digital</button>
+                    <button onclick="filterCatalog('impresion')" id="filter-btn-impresion" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded bg-neutral-900 text-gray-400 hover:text-white transition">Imprenta & Giganto</button>
+                </div>
+            </div>
+
+            <!-- Grilla del Catálogo -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tarjeta 1: Flyers Publicitarios -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="diseño">
+                    <div>
+                        <div class="h-44 w-full rounded-xl bg-gradient-to-br from-blue-900/30 to-slate-900 flex items-center justify-center text-teal-400/40 mb-6 border border-white/5 relative overflow-hidden">
+                            <i class="fas fa-laptop-code text-5xl"></i>
+                            <div class="absolute top-4 right-4 bg-teal-400/10 text-teal-400 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Digital</div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2 text-white">Flyers Publicitarios</h4>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">Diseños estáticos de alto impacto optimizados para redes sociales (Instagram, Facebook y WhatsApp). Entrega en formatos listos para publicar.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 border-t border-white/5 pt-4">
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Precio Base</span>
+                            <span class="text-2xl font-black text-white">Bs. 150</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-neutral-900/60 rounded border border-white/5 px-2">
+                                <button onclick="adjustProductQty('qty-flyers', -1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                <input id="qty-flyers" type="number" value="1" min="1" class="w-10 bg-transparent text-center text-sm font-bold border-none text-white focus:outline-none py-1">
+                                <button onclick="adjustProductQty('qty-flyers', 1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                            </div>
+                            <button onclick="handleAddClick('prod-1', 'Flyers Publicitarios', 150, 'qty-flyers')" class="flex-1 gradient-bg text-slate-950 text-xs font-bold py-3 px-4 rounded hover:opacity-90 transition uppercase flex items-center justify-center gap-2">
+                                <i class="fas fa-shopping-bag"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Creación de Logos -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="diseño">
+                    <div>
+                        <div class="h-44 w-full rounded-xl bg-gradient-to-br from-indigo-900/30 to-slate-900 flex items-center justify-center text-blue-400/40 mb-6 border border-white/5 relative overflow-hidden">
+                            <i class="fas fa-bezier-curve text-5xl"></i>
+                            <div class="absolute top-4 right-4 bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Branding</div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2 text-white">Creación de Logos</h4>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">Identidad corporativa única, profesional y memorable. Incluye entrega de manual básico de marca y archivos editables vectoriales (AI, PDF).</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 border-t border-white/5 pt-4">
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Precio Base</span>
+                            <span class="text-2xl font-black text-white">Bs. 500</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-neutral-900/60 rounded border border-white/5 px-2">
+                                <button onclick="adjustProductQty('qty-logos', -1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                <input id="qty-logos" type="number" value="1" min="1" class="w-10 bg-transparent text-center text-sm font-bold border-none text-white focus:outline-none py-1">
+                                <button onclick="adjustProductQty('qty-logos', 1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                            </div>
+                            <button onclick="handleAddClick('prod-2', 'Creación de Logos', 500, 'qty-logos')" class="flex-1 gradient-bg text-slate-950 text-xs font-bold py-3 px-4 rounded hover:opacity-90 transition uppercase flex items-center justify-center gap-2">
+                                <i class="fas fa-shopping-bag"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Volantes (Flyers Impresos) -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="impresion">
+                    <div>
+                        <div class="h-44 w-full rounded-xl bg-gradient-to-br from-teal-900/30 to-slate-900 flex items-center justify-center text-emerald-400/40 mb-6 border border-white/5 relative overflow-hidden">
+                            <i class="fas fa-print text-5xl"></i>
+                            <div class="absolute top-4 right-4 bg-emerald-400/10 text-emerald-400 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Impresión</div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2 text-white">Volantes (Imprenta)</h4>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">Diseño profesional e impresión de volantes promocionales. Papel couché de alta calidad. Opción ideal para distribución masiva de campañas.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 border-t border-white/5 pt-4">
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Precio Base (Millar)</span>
+                            <span class="text-2xl font-black text-white">Bs. 350</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-neutral-900/60 rounded border border-white/5 px-2">
+                                <button onclick="adjustProductQty('qty-volantes', -1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                <input id="qty-volantes" type="number" value="1" min="1" class="w-10 bg-transparent text-center text-sm font-bold border-none text-white focus:outline-none py-1">
+                                <button onclick="adjustProductQty('qty-volantes', 1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                            </div>
+                            <button onclick="handleAddClick('prod-3', 'Volantes Impresos (Millar)', 350, 'qty-volantes')" class="flex-1 gradient-bg text-slate-950 text-xs font-bold py-3 px-4 rounded hover:opacity-90 transition uppercase flex items-center justify-center gap-2">
+                                <i class="fas fa-shopping-bag"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Tarjetas de Presentación -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between" data-category="impresion">
+                    <div>
+                        <div class="h-44 w-full rounded-xl bg-gradient-to-br from-cyan-900/30 to-slate-900 flex items-center justify-center text-cyan-400/40 mb-6 border border-white/5 relative overflow-hidden">
+                            <i class="fas fa-id-card text-5xl"></i>
+                            <div class="absolute top-4 right-4 bg-cyan-400/10 text-cyan-400 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Impresión</div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2 text-white">Tarjetas de Presentación</h4>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">Tarjetas de presentación premium (100 unidades base). Impresión brillante o mate por ambos lados con cartulina premium de excelente rigidez.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 border-t border-white/5 pt-4">
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Precio Base (100u)</span>
+                            <span class="text-2xl font-black text-white">Bs. 250</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-neutral-900/60 rounded border border-white/5 px-2">
+                                <button onclick="adjustProductQty('qty-tarjetas', -1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                <input id="qty-tarjetas" type="number" value="1" min="1" class="w-10 bg-transparent text-center text-sm font-bold border-none text-white focus:outline-none py-1">
+                                <button onclick="adjustProductQty('qty-tarjetas', 1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                            </div>
+                            <button onclick="handleAddClick('prod-4', 'Tarjetas de Presentación', 250, 'qty-tarjetas')" class="flex-1 gradient-bg text-slate-950 text-xs font-bold py-3 px-4 rounded hover:opacity-90 transition uppercase flex items-center justify-center gap-2">
+                                <i class="fas fa-shopping-bag"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Servicios de Gigantografías y Letreros -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between md:col-span-2 lg:col-span-1" data-category="impresion">
+                    <div>
+                        <div class="h-44 w-full rounded-xl bg-gradient-to-br from-yellow-900/20 to-slate-900 flex items-center justify-center text-yellow-400/40 mb-6 border border-white/5 relative overflow-hidden">
+                            <i class="fas fa-expand-arrows-alt text-5xl"></i>
+                            <div class="absolute top-4 right-4 bg-yellow-400/10 text-yellow-400 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Servicio Especial</div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2 text-white">Gigantografías y Letreros</h4>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">Diseño, impresión de lonas a gran escala (brillo/mesh/luz de fondo) e instalación profesional en altura, estructuras metálicas o fachadas comerciales.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 border-t border-white/5 pt-4">
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Precio Base</span>
+                            <span class="text-md font-bold text-teal-400">Cotización a medida</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-neutral-900/60 rounded border border-white/5 px-2">
+                                <button onclick="adjustProductQty('qty-giganto', -1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-minus text-xs"></i></button>
+                                <input id="qty-giganto" type="number" value="1" min="1" class="w-10 bg-transparent text-center text-sm font-bold border-none text-white focus:outline-none py-1">
+                                <button onclick="adjustProductQty('qty-giganto', 1)" class="text-gray-400 hover:text-white px-2 py-1"><i class="fas fa-plus text-xs"></i></button>
+                            </div>
+                            <button onclick="handleAddClick('prod-5', 'Gigantografías y Letreros', 0, 'qty-giganto')" class="flex-1 gradient-bg text-slate-950 text-xs font-bold py-3 px-4 rounded hover:opacity-90 transition uppercase flex items-center justify-center gap-2">
+                                <i class="fas fa-calculator"></i> Cotizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historial Profesional & Trayectoria -->
+    <section id="experiencia" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 flex items-center uppercase italic">
+                <span class="w-16 h-1 bg-gradient-to-r from-blue-500 to-teal-400 mr-6"></span> TRAYECTORIA PROFESIONAL
+            </h2>
+            
+            <div class="space-y-16">
+                <!-- Diseñador Freelancer -->
+                <div class="experience-border pl-10 relative">
+                    <div class="absolute w-5 h-5 bg-teal-400 -left-[11px] top-0 shadow-[0_0_15px_rgba(45,212,191,0.5)]"></div>
+                    <span class="text-teal-400 font-bold text-sm tracking-widest">2026 — PRESENTE</span>
+                    <h3 class="text-2xl font-bold mt-2 text-white">Director & Diseñador Gráfico Senior</h3>
+                    <p class="text-gray-500 mb-6 font-bold uppercase tracking-wider text-xs">Estilo Creativo (Freelance)</p>
+                    <p class="text-gray-400 leading-relaxed text-base">
+                        Liderazgo creativo e implementación de soluciones integrales de marketing físico. Desarrollo de identidades de marca y campañas de publicidad exterior altamente eficaces para empresas locales.
+                    </p>
+                </div>
+
+                <!-- Mega Pixel -->
+                <div class="experience-border pl-10 relative">
+                    <div class="absolute w-5 h-5 bg-neutral-800 -left-[11px] top-0"></div>
+                    <span class="text-gray-500 font-bold text-sm tracking-widest">2025</span>
+                    <h3 class="text-2xl font-bold mt-2 text-white">Diseñador Gráfico de Gran Formato</h3>
+                    <p class="text-gray-500 mb-6 font-bold uppercase tracking-wider text-xs">Gigantografía Mega Pixel</p>
+                    <p class="text-gray-400 leading-relaxed text-base">
+                        Especialización en composición espacial para vallas publicitarias monumentales, rotulación de flotas vehiculares completas y estructuración de letreros luminosos de gran escala.
+                    </p>
+                </div>
+
+                <!-- Publiseer -->
+                <div class="experience-border pl-10 relative">
+                    <div class="absolute w-5 h-5 bg-neutral-800 -left-[11px] top-0"></div>
+                    <span class="text-gray-500 font-bold text-sm tracking-widest">2024</span>
+                    <h3 class="text-2xl font-bold mt-2 text-white">Operador Especializado de Plotter</h3>
+                    <p class="text-gray-500 mb-6 font-bold uppercase tracking-wider text-xs">Gigantografía Publiseer</p>
+                    <p class="text-gray-400 leading-relaxed text-base">
+                        Gestión técnica de maquinaria industrial de alta resolución. Perfiles de color avanzados en soportes flexibles y rígidos. Control exhaustivo de calidad desde el archivo digital hasta el sustrato final.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educación & Certificaciones -->
+    <section id="educacion" class="py-24 px-6 md:px-12 bg-neutral-900/30 border-y border-white/5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-3xl font-bold mb-10 flex items-center uppercase italic">Formación</h2>
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl border-l-4 border-l-blue-500">
+                        <h4 class="text-white text-lg font-bold">Técnico Superior en Diseño Gráfico</h4>
+                        <p class="text-teal-400 text-xs font-bold mb-2">Graduado en 2023</p>
+                        <p class="text-gray-400 text-sm">Formación académica avanzada en diseño editorial, preprensa industrial y branding corporativo.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <h4 class="text-white text-lg font-bold">Mantenimiento y Reparación de Equipos</h4>
+                        <p class="text-gray-500 text-xs font-bold mb-2">Técnico Profesional</p>
+                        <p class="text-gray-400 text-sm">Capacidad integral para el mantenimiento físico y lógico de servidores e infraestructura crítica de estaciones de impresión.</p>
+                    </div>
+                    <div class="px-4 text-xs text-gray-500 uppercase tracking-widest">
+                        Bachiller en Humanidades — 2017 (M.E. Madre Teresa de Calcuta)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Habilidades Industriales -->
+            <div>
+                <h2 class="text-3xl font-bold mb-10 flex items-center uppercase italic">Habilidades Técnicas</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 flex items-center space-x-3 rounded-lg">
+                        <i class="fas fa-palette text-teal-400 text-xl"></i>
+                        <span class="text-sm font-semibold">Adobe Creative Suite</span>
+                    </div>
+                    <div class="glass-card p-4 flex items-center space-x-3 rounded-lg">
+                        <i class="fas fa-print text-teal-400 text-xl"></i>
+                        <span class="text-sm font-semibold">Gestión CMYK / DPI</span>
+                    </div>
+                    <div class="glass-card p-4 flex items-center space-x-3 rounded-lg">
+                        <i class="fas fa-screwdriver-wrench text-teal-400 text-xl"></i>
+                        <span class="text-sm font-semibold">Soporte Técnico PC</span>
+                    </div>
+                    <div class="glass-card p-4 flex items-center space-x-3 rounded-lg">
+                        <i class="fas fa-crop-simple text-teal-400 text-xl"></i>
+                        <span class="text-sm font-semibold">Artes Finales</span>
+                    </div>
+                </div>
+                <div class="mt-10 space-y-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                            <span>Sistemas de Color y Preprensa</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-[95%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                            <span>Configuración de Plotter & Rip</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-teal-400 w-[90%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="py-24 px-6 md:px-12 bg-neutral-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Información de Contacto -->
+                <div>
+                    <h2 class="text-4xl font-black mb-6 leading-tight uppercase italic">Contacto & <br><span class="gradient-text">Ubicación</span></h2>
+                    <p class="text-gray-400 text-base mb-10 max-w-md">
+                        Nuestra oficina principal se encuentra estratégicamente ubicada en Santa Cruz de la Sierra. Visítanos o envíanos tus requerimientos para cotizar tu campaña publicitaria.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-neutral-900 border border-white/5 flex items-center justify-center rounded-lg">
+                                <i class="fas fa-map-marker-alt text-teal-400 text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase font-bold text-gray-500">Dirección</span>
+                                <span class="text-sm font-semibold text-gray-200">Doble Vía la Guardia Km 9, Santa Cruz, Bolivia</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-neutral-900 border border-white/5 flex items-center justify-center rounded-lg">
+                                <i class="fas fa-phone-alt text-teal-400 text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase font-bold text-gray-500">Teléfono / WhatsApp</span>
+                                <span class="text-sm font-semibold text-gray-200">+591 75658719</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-neutral-900 border border-white/5 flex items-center justify-center rounded-lg">
+                                <i class="far fa-envelope text-teal-400 text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase font-bold text-gray-500">Correo Electrónico</span>
+                                <span class="text-sm font-semibold text-gray-200">juanjairomonteroo6@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto Directo -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+                    <h3 class="text-xl font-bold mb-6 text-white">Solicitar Consulta Rápida</h3>
+                    <form id="contactForm" class="space-y-5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Nombre Completo</label>
+                            <input type="text" id="contact-name" required placeholder="Tu nombre" 
+                                class="w-full bg-neutral-900/60 border border-white/10 p-3 text-sm text-white rounded focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Correo de Contacto</label>
+                            <input type="email" id="contact-email" required placeholder="tu@correo.com" 
+                                class="w-full bg-neutral-900/60 border border-white/10 p-3 text-sm text-white rounded focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Mensaje</label>
+                            <textarea id="contact-message" required rows="4" placeholder="Describe los servicios o gigantografías que requieres..." 
+                                class="w-full bg-neutral-900/60 border border-white/10 p-3 text-sm text-white rounded focus:outline-none transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full gradient-bg text-slate-950 font-extrabold py-4 px-8 rounded text-xs uppercase tracking-widest hover:opacity-95 transition">
+                            Enviar Consulta por Correo
+                        </button>
+                    </form>
+                    <div id="formStatus" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-bold text-center rounded">
+                        ¡Mensaje de consulta procesado con éxito! Estaremos en contacto.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel Lateral del Carrito (Sidebar) -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-neutral-950 border-l border-white/10 z-50 transform translate-x-full shadow-2xl flex flex-col justify-between">
+        <!-- Cabecera del Carrito -->
+        <div class="p-6 border-b border-white/5 flex justify-between items-center bg-neutral-900/40">
+            <h3 class="text-lg font-bold flex items-center gap-2">
+                <i class="fas fa-shopping-cart text-teal-400"></i> Mi Carrito
+            </h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-xl p-2 transition">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Cuerpo / Elementos del Carrito -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Los elementos se renderizan aquí dinámicamente mediante Javascript -->
+            <div class="text-center py-12 text-gray-500">
+                <i class="fas fa-shopping-basket text-4xl mb-4 text-gray-600"></i>
+                <p>Tu carrito está vacío.</p>
+            </div>
+        </div>
+
+        <!-- Formulario de Entrega & Confirmación -->
+        <div class="p-6 border-t border-white/5 bg-neutral-900/20">
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1">Nombre Completo *</label>
+                    <input type="text" id="cart-client-name" placeholder="Ej. Alejandra Paz" class="w-full bg-neutral-900 border border-white/10 p-3 text-xs text-white rounded focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1">Notas Adicionales (Facturación / Detalles)</label>
+                    <input type="text" id="cart-client-notes" placeholder="Ej. Requiero factura NIT 3482182" class="w-full bg-neutral-900 border border-white/10 p-3 text-xs text-white rounded focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Subtotales y Total -->
+            <div class="space-y-2 mb-6 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <span>Subtotal Estimado:</span>
+                    <span id="cart-subtotal">Bs. 0</span>
+                </div>
+                <div class="flex justify-between font-bold text-white text-lg pt-2 border-t border-white/5">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total" class="text-teal-400">Bs. 0</span>
+                </div>
+            </div>
+
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-[#25d366] text-white font-extrabold py-4 px-6 rounded text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#20ba5a] transition">
+                <i class="fab fa-whatsapp text-lg"></i> Confirmar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Botón Flotante del Carrito -->
+    <button onclick="toggleCart()" class="fixed bottom-28 right-[30px] z-40 bg-gradient-to-tr from-blue-500 to-teal-400 text-slate-950 w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-teal-400/20 hover:scale-105 transition">
+        <i class="fas fa-shopping-bag text-xl"></i>
+        <span id="floating-cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-black rounded-full h-5 w-5 flex items-center justify-center shadow-md">0</span>
+    </button>
+
+    <!-- Widget de WhatsApp Conversacional -->
+    <div id="whatsapp-widget" class="whatsapp-widget">
+        <div class="chat-popup">
+            <div class="chat-header">
+                <div class="w-10 h-10 bg-white rounded-full overflow-hidden border border-white/20">
+                    <!-- Foto de Jhon Jairo -->
+                    <img src="https://lh3.googleusercontent.com/d/1VnRiml3P8CSs-KRl9-q-BQJoUDrg1wbt" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="font-bold text-sm">Estilo Creativo</div>
+                    <div class="text-[10px] opacity-80 flex items-center gap-1">
+                        <span class="w-2 h-2 bg-green-500 rounded-full inline-block animate-pulse"></span> En línea
+                    </div>
+                </div>
+            </div>
+            <div class="chat-body">
+                <div class="chat-bubble">
+                    Hola Jhon Jairo al habla 👋 ¿En qué podemos colaborar con tus diseños o carteles hoy?
+                </div>
+                <div class="text-[9px] text-gray-500 mt-2 text-right">Soporte Estilo Creativo</div>
+            </div>
+            <div class="p-3 bg-neutral-900 border-t border-white/5">
+                <a href="https://wa.me/59175658719" target="_blank" class="block w-full bg-[#25d366] text-white text-center py-2.5 rounded-full text-xs font-black uppercase tracking-wider hover:bg-[#20ba5a] transition">
+                    Chatear Directo
+                </a>
+            </div>
+        </div>
+        <!-- Botón del widget -->
+        <div class="whatsapp-button" onclick="toggleWhatsAppWidget()">
+            <i class="fab fa-whatsapp"></i>
+            <div class="notification-badge"></div>
+        </div>
+    </div>
+
+    <!-- Pie de Página (Footer) -->
+    <footer class="py-16 px-6 md:px-12 bg-neutral-950 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-12 mb-12">
+                <div class="mb-8 md:mb-0">
+                    <div class="text-2xl font-black uppercase mb-2">Estilo <span class="gradient-text">Creativo</span></div>
+                    <p class="text-gray-500 text-sm">Diseño de Vanguardia e Impresión de Alta Fidelidad en Bolivia.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="mailto:juanjairomonteroo6@gmail.com" class="text-gray-400 hover:text-teal-400 text-xl transition"><i class="far fa-envelope"></i></a>
+                    <a href="https://wa.me/59175658719" target="_blank" class="text-gray-400 hover:text-teal-400 text-xl transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="tel:75658719" class="text-gray-400 hover:text-teal-400 text-xl transition"><i class="fas fa-phone"></i></a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.2em]">
+                <div>&copy; 2026 Estilo Creativo | Jhon Jairo Montero Duran</div>
+                <div class="mt-4 md:mt-0 flex items-center gap-1.5">
+                    <i class="fas fa-map-marker-alt text-teal-400"></i> Doble Vía la Guardia Km 9, Santa Cruz, Bolivia
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript del Carrito & Configuración del Catalogo -->
+    <script>
+        // Inicialización de Variables Globales del Carrito
+        let cart = [];
+
+        // Cambiar visibilidad del widget de WhatsApp
+        function toggleWhatsAppWidget() {
+            const widget = document.getElementById('whatsapp-widget');
+            widget.classList.toggle('open');
+        }
+
+        // Mostrar / Ocultar el Carrito lateral
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const isOpen = cartSidebar.classList.contains('translate-x-0');
+            if (isOpen) {
+                cartSidebar.classList.remove('translate-x-0');
+                cartSidebar.classList.add('translate-x-full');
+            } else {
+                cartSidebar.classList.remove('translate-x-full');
+                cartSidebar.classList.add('translate-x-0');
+            }
+        }
+
+        // Ajustar valor del input de cantidad directamente en las tarjetas
+        function adjustProductQty(inputId, delta) {
+            const input = document.getElementById(inputId);
+            let val = parseInt(input.value) || 1;
+            val += delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        // Mostrar Toast flotante informativo
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Filtrar productos del catálogo interactivo
+        function filterCatalog(category) {
+            const cards = document.querySelectorAll('#catalog-grid > div');
+            const buttons = ['todos', 'diseño', 'impresion'];
+            
+            // Actualizar botones de filtro
+            buttons.forEach(btn => {
+                const element = document.getElementById(`filter-btn-${btn}`);
+                if (btn === category) {
+                    element.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider rounded gradient-bg text-slate-950 transition";
+                } else {
+                    element.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider rounded bg-neutral-900 text-gray-400 hover:text-white transition";
+                }
+            });
+
+            // Mostrar u ocultar tarjetas
+            cards.forEach(card => {
+                if (category === 'todos') {
+                    card.classList.remove('hidden');
+                } else {
+                    if (card.getAttribute('data-category') === category) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Manejar el botón "Añadir / Agregar" de las tarjetas del catálogo
+        function handleAddClick(id, name, price, inputId) {
+            const input = document.getElementById(inputId);
+            const qty = parseInt(input.value) || 1;
+            addToCart(id, name, price, qty);
+            // Reiniciar contador de la tarjeta a 1
+            input.value = 1;
+        }
+
+        // Agregar artículo o incrementar su cantidad en la base de datos local
+        function addToCart(id, name, price, qty) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.qty += qty;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    qty: qty
+                });
+            }
+            
+            showToast(`¡Añadido ${qty}x ${name} al carrito!`);
+            renderCart();
+        }
+
+        // Quitar un artículo completamente del carrito
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            renderCart();
+        }
+
+        // Cambiar cantidad de un elemento desde los botones del carrito
+        function updateCartQty(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(id);
+                } else {
+                    renderCart();
+                }
+            }
+        }
+
+        // Renderizar el contenido actualizado del carrito y sus sumatorias
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const navCount = document.getElementById('nav-cart-count');
+            const floatingCount = document.getElementById('floating-cart-count');
+            const subtotalElement = document.getElementById('cart-subtotal');
+            const totalElement = document.getElementById('cart-total');
+
+            // Vaciar contenedor
+            container.innerHTML = '';
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-gray-500">
+                        <i class="fas fa-shopping-basket text-4xl mb-4 text-gray-700"></i>
+                        <p class="text-sm">Tu carrito está vacío.</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach(item => {
+                    totalQty += item.qty;
+                    const priceText = item.price > 0 ? `Bs. ${item.price * item.qty}` : 'A cotizar';
+                    if (item.price > 0) {
+                        totalPrice += item.price * item.qty;
+                    }
+
+                    const itemHtml = `
+                        <div class="glass-card p-4 rounded-xl flex justify-between items-center relative">
+                            <div class="pr-4">
+                                <h4 class="font-bold text-sm text-white">${item.name}</h4>
+                                <p class="text-xs text-gray-500 mt-1">${item.price > 0 ? `Bs. ${item.price} c/u` : 'A cotizar'}</p>
+                                <span class="text-xs text-teal-400 font-bold block mt-1">${priceText}</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex items-center bg-neutral-900 rounded border border-white/5 px-1.5 py-0.5">
+                                    <button onclick="updateCartQty('${item.id}', -1)" class="text-gray-400 hover:text-white px-1.5 py-1 text-xs"><i class="fas fa-minus"></i></button>
+                                    <span class="text-xs font-bold text-white px-1.5">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.id}', 1)" class="text-gray-400 hover:text-white px-1.5 py-1 text-xs"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button onclick="removeFromCart('${item.id}')" class="text-red-400 hover:text-red-500 transition text-sm p-1">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += itemHtml;
+                });
+            }
+
+            // Actualizar contadores del Badge
+            navCount.innerText = totalQty;
+            floatingCount.innerText = totalQty;
+
+            // Actualizar total y subtotal en pantalla
+            subtotalElement.innerText = `Bs. ${totalPrice}`;
+            totalElement.innerText = `Bs. ${totalPrice}`;
+        }
+
+        // Generar y enviar el pedido estructurado con emojis a WhatsApp (+59175658719)
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                showToast("Por favor, agrega productos a tu carrito primero.");
+                return;
+            }
+
+            const clientNameInput = document.getElementById('cart-client-name').value.trim();
+            const clientNotesInput = document.getElementById('cart-client-notes').value.trim();
+
+            if (!clientNameInput) {
+                showToast("Por favor, introduce tu nombre antes de enviar.");
+                return;
+            }
+
+            // Construir el cuerpo de texto del pedido para WhatsApp
+            let text = `📱 *NUEVO PEDIDO - ESTILO CREATIVO* 📱\n\n`;
+            text += `Hola Jhon Jairo, me gustaría solicitar la cotización de los siguientes servicios/productos:\n\n`;
+            text += `------------------------------------------\n`;
+
+            let hasQuoteItems = false;
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                if (item.price > 0) {
+                    const itemTotal = item.price * item.qty;
+                    totalPrice += itemTotal;
+                    text += `• ${item.qty}x ${item.name} (Bs. ${item.price} c/u) - Bs. ${itemTotal}\n`;
+                } else {
+                    hasQuoteItems = true;
+                    text += `• ${item.qty}x ${item.name} - *A Cotizar*\n`;
+                }
+            });
+
+            text += `------------------------------------------\n`;
+            
+            if (totalPrice > 0) {
+                text += `💰 *TOTAL ESTIMADO:* Bs. ${totalPrice}\n\n`;
+            } else {
+                text += `💰 *TOTAL ESTIMADO:* Pendiente de Cotización\n\n`;
+            }
+
+            text += `👤 *Cliente:* ${clientNameInput}\n`;
+            text += `📍 *Ubicación de entrega:* Doble Vía la Guardia Km 9, Santa Cruz, Bolivia\n`;
+            
+            if (clientNotesInput) {
+                text += `💬 *Notas adicionales:* ${clientNotesInput}\n`;
+            }
+
+            text += `\n¡Espero su confirmación para comenzar con el diseño!`;
+
+            // Codificar el texto y redirigir
+            const encodedText = encodeURIComponent(text);
+            const waUrl = `https://wa.me/59175658719?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Manejar el envío secundario del formulario de contacto general
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            
+            const btn = this.querySelector('button');
+            const status = document.getElementById('formStatus');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i> Procesando...';
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerHTML = 'Enviar Consulta por Correo';
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 5000);
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
